@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manohara Reddy Pittu - Environmental Engineer & Leader</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .profile-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 6px solid #667eea;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .profile-name {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .profile-title {
+            font-size: 1.3em;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .leadership-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .leadership-badge {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            padding: 15px 25px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .leadership-badge i {
+            color: #e91e63;
+            font-size: 1.2em;
+        }
+
+        .experience-years {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 25px;
+            font-size: 1.4em;
+            font-weight: bold;
+            margin: 20px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(102, 126, 234, 0.1);
+            padding: 12px 18px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: #2c3e50;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .contact-item:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+            border-color: #667eea;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .card-header i {
+            font-size: 2.2em;
+            color: #667eea;
+            margin-right: 15px;
+        }
+
+        .card-header h2 {
+            color: #2c3e50;
+            font-size: 1.6em;
+            font-weight: 600;
+        }
+
+        .experience-item {
+            margin-bottom: 25px;
+            padding: 25px;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-radius: 15px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            border-left: 5px solid rgba(255,255,255,0.5);
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .experience-item > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        .experience-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .experience-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .experience-company {
+            font-size: 1.1em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .experience-duration {
+            font-size: 0.9em;
+            opacity: 0.8;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .experience-description {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .experience-highlights {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .experience-highlights ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .experience-highlights li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .experience-highlights li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        .skill-section {
+            margin-bottom: 25px;
+        }
+
+        .skill-category {
+            margin-bottom: 20px;
+        }
+
+        .skill-category h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-size: 1.2em;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .skill-tag:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .education-item {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .education-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .education-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .education-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .education-detail {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .personal-info {
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            padding: 25px;
+            border-radius: 15px;
+            color: #2c3e50;
+        }
+
+        .personal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .personal-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(255,255,255,0.6);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .personal-item:hover {
+            background: rgba(255,255,255,0.8);
+            transform: translateY(-2px);
+        }
+
+        .personal-item i {
+            color: #e91e63;
+            width: 20px;
+            font-size: 1.2em;
+        }
+
+        .achievements {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .achievements h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #d35400;
+            font-size: 1.3em;
+        }
+
+        .achievements ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .achievements li {
+            margin-bottom: 12px;
+            padding: 12px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .achievements li:hover {
+            background: rgba(255,255,255,0.9);
+            transform: translateX(10px);
+        }
+
+        .achievements li::before {
+            content: '🏆';
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.8em;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.15);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .interest-item {
+            background: linear-gradient(135deg, #ff9a9e, #fecfef);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .interest-item:hover {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        .interest-item i {
+            font-size: 2em;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .specialization-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .specialization-badge {
+            background: linear-gradient(135deg, #11998e, #38ef7d);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .family-section {
+            background: linear-gradient(135deg, #ffecd2, #fcb69f);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        .family-section h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+            color: #d35400;
+        }
+
+        .family-members {
+            display: grid;
+            gap: 10px;
+        }
+
+        .family-member {
+            background: rgba(255,255,255,0.7);
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .profile-header {
+                padding: 20px;
+            }
+            
+            .profile-name {
+                font-size: 2em;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .leadership-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .personal-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .interests-grid {
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-image">
+                <i class="fas fa-user-tie"></i>
+            </div>
+            <h1 class="profile-name">Manohara Reddy Pittu</h1>
+            <p class="profile-title">
+                <i class="fas fa-leaf"></i> Environmental Engineer & Sustainability Leader
+                <i class="fas fa-water"></i> Water Management Specialist
+            </p>
+            
+            <div class="experience-years">
+                <i class="fas fa-calendar-alt"></i>
+                12+ Years of Professional Excellence
+            </div>
+            
+            <div class="leadership-badges">
+                <div class="leadership-badge">
+                    <i class="fas fa-heart"></i>
+                    <strong>Counsellor-Type Leader</strong>
+                </div>
+                <div class="leadership-badge">
+                    <i class="fas fa-star"></i>
+                    <strong>Pleaser-Prover</strong>
+                </div>
+                <div class="leadership-badge">
+                    <i class="fas fa-users-cog"></i>
+                    <strong>Multi-Stakeholder Coordinator</strong>
+                </div>
+            </div>
+
+            <div class="specialization-badges">
+                <div class="specialization-badge">
+                    <i class="fas fa-recycle"></i> SWM Expert
+                </div>
+                <div class="specialization-badge">
+                    <i class="fas fa-tint"></i> JJM Specialist  
+                </div>
+                <div class="specialization-badge">
+                    <i class="fas fa-handshake"></i> Policy Developer
+                </div>
+                <div class="specialization-badge">
+                    <i class="fas fa-chart-line"></i> M&E Expert
+                </div>
+            </div>
+            
+            <div class="contact-info">
+                <a href="tel:+919665447679" class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    +91 966 544 7679
+                </a>
+                <a href="tel:+919550400090" class="contact-item">
+                    <i class="fas fa-mobile-alt"></i>
+                    +91 955 040 0090
+                </a>
+                <a href="mailto:manohara.pittu@gmail.com" class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    manohara.pittu@gmail.com
+                </a>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Vijayawada, Andhra Pradesh
+                </div>
+            </div>
+        </div>
+
+        <!-- Content Grid -->
+        <div class="content-grid">
+            <!-- Professional Summary -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-briefcase"></i>
+                    <h2>Professional Overview</h2>
+                </div>
+                <p><i class="fas fa-graduation-cap"></i> Dedicated Engineer with a strong foundation in <strong>Management, Technology, and Socio-Economic aspects</strong> of Solid Waste, Used Water, and Safe Drinking Water management systems.</p>
+                
+                <p style="margin-top: 15px;"><i class="fas fa-cogs"></i> Extensive experience in <strong>Governance and Program Management</strong>, with proven expertise in coordinating multiple stakeholders for smooth and effective implementation of large-scale environmental projects.</p>
+
+                <div class="specialization-badges" style="margin-top: 20px;">
+                    <div class="specialization-badge">
+                        <i class="fas fa-home"></i> SBM 1 & 2 (Urban + Gramin)
+                    </div>
+                    <div class="specialization-badge">
+                        <i class="fas fa-faucet"></i> Jal Jeevan Mission
+                    </div>
+                    <div class="specialization-badge">
+                        <i class="fas fa-seedling"></i> Circular Economy
+                    </div>
+                </div>
+                
+                <div class="achievements">
+                    <h3><i class="fas fa-trophy"></i> Key Achievements & Recognition</h3>
+                    <ul>
+                        <li><i class="fas fa-medal"></i> Nominated as State Nodal Officer for SBM Urban & Swachh Survekshans</li>
+                        <li><i class="fas fa-shield-alt"></i> State Nodal Officer for Safaimitra Suraksha Challenges</li>
+                        <li><i class="fas fa-robot"></i> Developed Machine Learning based monitoring tools in FSSM</li>
+                        <li><i class="fas fa-chart-up"></i> Achieved consistent improvement in Swachh Survekshan rankings</li>
+                        <li><i class="fas fa-certificate"></i> Enhanced GFC Star Ratings and ODF Certifications statewide</li>
+                        <li><i class="fas fa-microphone"></i> Guest speaker at APHRDI, NIUA, and UNICEF training programs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Current Role Expanded -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-water"></i>
+                    <h2>Current Leadership Role</h2>
+                </div>
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <i class="fas fa-user-tie"></i>
+                        <div class="experience-title">Senior Manager – SPMU</div>
+                    </div>
+                    <div class="experience-company">
+                        <i class="fas fa-building"></i>
+                        EAII Advisors Pvt Ltd (Evidence Action Technical Partner)
+                    </div>
+                    <div class="experience-duration">
+                        <i class="fas fa-calendar"></i>
+                        December 2024 – Present
+                    </div>
+                    <div class="experience-description">
+                        Leading the <strong>India Safe Water Program</strong> funded primarily by GiveWell, focusing on integration of ILC (In-Line Chlorination) programs into state budgets and rural water infrastructure under Jal Jeevan Mission, Andhra Pradesh.
+                    </div>
+                    <div class="experience-highlights">
+                        <h4><i class="fas fa-star"></i> Core Responsibilities:</h4>
+                        <ul>
+                            <li><i class="fas fa-chart-pie"></i> Budget planning and procurement coordination</li>
+                            <li><i class="fas fa-clipboard-check"></i> Technical advisory ensuring compliance with national drinking water guidelines</li>
+                            <li><i class="fas fa-users"></i> Coordinating with government officials, technical teams, and operations/MLE units</li>
+                            <li><i class="fas fa-tools"></i> Technical framework development for installation, O&M, and scale-up of chlorination systems</li>
+                            <li><i class="fas fa-chalkboard-teacher"></i> Conducting training and capacity-building programs for engineers and field staff</li>
+                            <li><i class="fas fa-analytics"></i> Establishing monitoring & evaluation systems for technical and financial tracking</li>
+                            <li><i class="fas fa-lightbulb"></i> Leading research and innovation on in-line chlorination for scalable adoption</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comprehensive Skills -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-cogs"></i>
+                    <h2>Technical Expertise & Skills</h2>
+                </div>
+                
+                <div class="skill-section">
+                    <div class="skill-category">
+                        <h3><i class="fas fa-water"></i> Water & Sanitation Management</h3>
+                        <div class="skill-tags">
+                            <div class="skill-tag"><i class="fas fa-tint"></i> Safe Drinking Water Systems</div>
+                            <div class="skill-tag"><i class="fas fa-toilet"></i> Fecal Sludge & Septage Management</div>
+                            <div class="skill-tag"><i class="fas fa-filter"></i> Water Treatment Technologies</div>
+                            <div class="skill-tag"><i class="fas fa-shower"></i> Used Water Management</div>
+                            <div class="skill-tag"><i class="fas fa-vial"></i> In-Line Chlorination Systems</div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3><i class="fas fa-recycle"></i> Waste Management & Circular Economy</h3>
+                        <div class="skill-tags">
+                            <div class="skill-tag"><i class="fas fa-trash-alt"></i> Solid Waste Management</div>
+                            <div class="skill-tag"><i class="fas fa-leaf"></i> Wet & Dry Waste Processing</div>
+                            <div class="skill-tag"><i class="fas fa-fire-alt"></i> Open Burning Prevention</div>
+                            <div class="skill-tag"><i class="fas fa-industry"></i> Waste-to-Energy Systems</div>
+                            <div class="skill-tag"><i class="fas fa-seedling"></i> Circular Economy Solutions</div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3><i class="fas fa-project-diagram"></i> Project Management & Governance</h3>
+                        <div class="skill-tags">
+                            <div class="skill-tag"><i class="fas fa-tasks"></i> Program Management</div>
+                            <div class="skill-tag"><i class="fas fa-handshake"></i> Stakeholder Coordination</div>
+                            <div class="skill-tag"><i class="fas fa-file-contract"></i> Policy Framework Development</div>
+                            <div class="skill-tag"><i class="fas fa-gavel"></i> Procurement & Tendering</div>
+                            <div class="skill-tag"><i class="fas fa-shield-alt"></i> Compliance Management</div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3><i class="fas fa-robot"></i> Technology & Innovation</h3>
+                        <div class="skill-tags">
+                            <div class="skill-tag"><i class="fas fa-brain"></i> Machine Learning Applications</div>
+                            <div class="skill-tag"><i class="fas fa-wifi"></i> IoT-based Monitoring Systems</div>
+                            <div class="skill-tag"><i class="fas fa-desktop"></i> Automation Development</div>
+                            <div class="skill-tag"><i class="fas fa-chart-line"></i> Data Analytics</div>
+                            <div class="skill-tag"><i class="fas fa-satellite-dish"></i> Remote Monitoring</div>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <h3><i class="fas fa-users"></i> Leadership & Development</h3>
+                        <div class="skill-tags">
+                            <div class="skill-tag"><i class="fas fa-chalkboard-teacher"></i> Capacity Building</div>
+                            <div class="skill-tag"><i class="fas fa-chart-bar"></i> Monitoring & Evaluation</div>
+                            <div class="skill-tag"><i class="fas fa-bullhorn"></i> IEC/Behavior Change Programs</div>
+                            <div class="skill-tag"><i class="fas fa-search"></i> Impact Analysis</div>
+                            <div class="skill-tag"><i class="fas fa-users-cog"></i> Team Leadership</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Career Journey -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-route"></i>
+                    <h2>Professional Journey</h2>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <i class="fas fa-industry"></i>
+                        <div class="experience-title">State Industry Consultant</div>
+                    </div>
+                    <div class="experience-company">
+                        <i class="fas fa-building"></i>
+                        Independent Consulting
+                    </div>
+                    <div class="experience-duration">
+                        <i class="fas fa-calendar"></i>
+                        October 2024 – November 2024
+                    </div>
+                    <div class="experience-description">
+                        Specialized in procurement processes and vendor ecosystem development for Clean Andhra Pradesh Program under SBM Phase 2.0.
+                    </div>
+                    <div class="experience-highlights">
+                        <ul>
+                            <li><i class="fas fa-database"></i> Developed comprehensive bidder database for procurement processes</li>
+                            <li><i class="fas fa-search"></i> Market mapping and contractor suitability assessments for RFPs</li>
+                            <li><i class="fas fa-file-alt"></i> Technical documentation drafting and industry consultation coordination</li>
+                            <li><i class="fas fa-target"></i> Objective: Bin Free – Litter Free – Garbage Free Cities</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <i class="fas fa-users-cog"></i>
+                        <div class="experience-title">Team Lead - Projects</div>
+                    </div>
+                    <div class="experience-company">
+                        <i class="fas fa-university"></i>
+                        Administrative Staff College of India
+                    </div>
+                    <div class="experience-duration">
+                        <i class="fas fa-calendar"></i>
+                        October 2022 – September 2024 (1 Year 11 Months)
+                    </div>
+                    <div class="experience-description">
+                        Led <strong>Citywide Inclusive Sanitation (CWIS)</strong> initiatives as a public service approach to advance Equitable, Safe, and Sustainable outcomes in Fecal Sludge and Septage Management across Andhra Pradesh.
+                    </div>
+                    <div class="experience-highlights">
+                        <ul>
+                            <li><i class="fas fa-city"></i> CWIS city in-charge for Narsapur under BMGF Foundation</li>
+                            <li><i class="fas fa-industry"></i> Co-treatment facilities in ULBs above 1 Lakh population</li>
+                            <li><i class="fas fa-cog
